@@ -1,0 +1,34 @@
+---
+description: Shared project memory for coding agents
+alwaysApply: true
+---
+
+<!-- agent-memory:start -->
+
+Persistent project memory is available through MCP (`agent-memory`).
+
+Use project memory when previous project history may materially affect the
+current task, especially for architecture, shared interfaces, migrations,
+deployment behavior, previous investigations, non-obvious workarounds,
+external-system quirks, work handed off by another agent, and concurrent
+work by other agents.
+
+Do not query memory automatically for every task. Isolated, local changes
+do not need it.
+
+When searching, use narrow queries, request only a few results, and retrieve
+full records only when a hit is relevant.
+
+Current user instructions and repository state are authoritative. If memory
+conflicts with the repository, verify the current implementation and treat
+the memory as potentially stale.
+
+Record only durable information useful to future agents. Do not store raw
+logs, conversations, source code already in the repository, temporary
+debugging output, routine implementation details, or rejected speculation.
+
+Before substantial changes to shared code, check active task claims.
+After substantial work, write a concise handoff: result, files, decisions,
+unresolved issues, and next step.
+
+<!-- agent-memory:end -->

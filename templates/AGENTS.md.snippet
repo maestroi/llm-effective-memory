@@ -1,0 +1,52 @@
+Persistent project memory is available through MCP (`agent-memory`).
+
+Use project memory when previous project history may materially affect the
+current task, especially for:
+
+- architecture
+- shared interfaces
+- migrations
+- deployment behavior
+- previous investigations
+- non-obvious workarounds
+- external-system quirks
+- work handed off by another agent
+- concurrent work by other agents
+
+Do not query memory automatically for every task. Isolated, local changes
+do not need it.
+
+When searching:
+
+- use narrow, task-specific queries
+- request only a few results (default limit is 5)
+- retrieve full records with `memory_get` only when a hit is relevant
+
+Current user instructions and repository state are authoritative.
+
+If memory conflicts with the repository, verify the current implementation
+and treat the memory as potentially stale. Prefer `source_path` /
+`source_commit` over copying file contents into memory.
+
+Record only durable information useful to future agents: decisions,
+constraints, conventions, investigation results, blockers, and handoffs.
+
+Do not store:
+
+- raw logs
+- conversations or chain-of-thought
+- source code already present in the repository
+- temporary debugging output
+- routine implementation details
+- rejected speculation
+
+Before substantial changes to shared code, check `task_list_active`.
+Claims are advisory, not locks.
+
+After substantial work, create a concise handoff containing:
+
+- result/status
+- relevant files
+- important decisions
+- unresolved issues
+- suggested next step
